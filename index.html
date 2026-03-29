@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>한자 경찰 출동! - 천자문 학습 게임</title>
+
+  <!-- Google Fonts for Korean / Hanja rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Phaser 3 from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.87.0/dist/phaser.min.js"></script>
+</head>
+<body>
+
+  <!-- Game scripts -->
+  <script src="js/data/hanja-data.js"></script>
+  <script src="js/utils/SoundFX.js"></script>
+  <script src="js/utils/AssetGenerator.js"></script>
+  <script src="js/utils/QuizManager.js"></script>
+  <script src="js/scenes/BootScene.js"></script>
+  <script src="js/scenes/MenuScene.js"></script>
+  <script src="js/scenes/GameScene.js"></script>
+  <script src="js/scenes/ResultScene.js"></script>
+
+  <script>
+    // Phaser Game Configuration
+    const config = {
+      type: Phaser.AUTO,
+      width: 800,
+      height: 600,
+      parent: document.body,
+      backgroundColor: '#0a0a2e',
+      scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.CENTER_BOTH,
+        min: { width: 320, height: 480 },
+        max: { width: 1600, height: 1200 }
+      },
+      scene: [BootScene, MenuScene, GameScene, ResultScene],
+      input: {
+        activePointers: 3
+      },
+      render: {
+        pixelArt: false,
+        antialias: true
+      }
+    };
+
+    const game = new Phaser.Game(config);
+
+    // Resume audio context on first user interaction (mobile Safari requirement)
+    document.addEventListener('pointerdown', function resumeAudio() {
+      SoundFX.init();
+      document.removeEventListener('pointerdown', resumeAudio);
+    }, { once: true });
+  </script>
+
+</body>
+</html>
